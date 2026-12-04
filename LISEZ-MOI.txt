@@ -1,0 +1,60 @@
+GUINÉE ÉCOLE — installation sur téléphone (PWA) — version 28 (révision 9)
+
+RÉVISION 9
+- Primaire : plus de note de cours. La moyenne se calcule uniquement avec la note de composition (cases de types verrouillées sur « Composition »).
+- Collège et lycée : la moyenne se calcule avec la note de cours ET la note de composition (réglage par défaut ; l'école peut le changer).
+- Résultats > « 3. Classement » : bouton « Télécharger le papier Excel » (et « Copier ») : nom et prénoms du premier au dernier, puis
+  primaire = total des points de composition ; collège/lycée = total des points de cours puis total des points de composition ;
+  puis moyenne générale, rang, mention. L'ancien fichier détaillé reste disponible (« Excel détaillé »).
+- Les classes déjà réglées avec des notes ne sont jamais modifiées. Après la mise en ligne, ouvrez l'application deux fois.
+
+NOUVEAUTÉ DE LA VERSION 28
+- Sauvegarde : nouveau bloc « Envoyer ma sauvegarde ». On saisit une fois son numéro WhatsApp et son e-mail ; les boutons WhatsApp, e-mail et Google Drive préparent le fichier (mot de passe conseillé), l'enregistrent sur le téléphone et ouvrent l'application choisie : il reste à joindre le fichier et à envoyer.
+
+NOUVEAUTÉ DE LA VERSION 21
+- Le logo de la page « Grâce AI Health » apparaît en filigrane (très discret) en arrière-plan de l'application. Pour le changer : remplacez img/fond-logo.webp ;
+  pour l'intensité, modifiez « opacity: .12 » en tête de css/base.css (0 = invisible).
+
+NOUVEAUTÉ DE LA VERSION 20
+- Nouveau logo de l'application (livre ouvert, étoile et signet aux couleurs de la Guinée) pour l'icône du téléphone.
+  Pour le voir : désinstallez l'ancienne icône, ouvrez le lien deux fois, puis réinstallez l'application.
+
+NOUVEAUTÉ DE LA VERSION 19
+- Nouvelle clé de licence (clé publique mise à jour). Les anciens codes ne fonctionnent plus : utilisez le kit vendeur fourni avec cette version.
+
+NOUVEAUTÉ DE LA VERSION 18
+- « Résultats de composition » : une colonne « Moy. Interrogation », « Moy. Composition »… par type saisi, et le choix « Classer par » (moyenne générale ou un seul type) pour classer et imprimer, par exemple, l'interrogation seule.
+
+NOUVEAUTÉ DE LA VERSION 17
+- Saisie des notes : les types cochés (Cours, Interrogation, Devoir, Composition) règlent tout seul la saisie ET le calcul.
+  Un type coché = une seule saisie et la moyenne de la période est cette note. Deux types = deux saisies, moyenne = (A + B) ÷ 2.
+  Trois types = trois saisies, moyenne = (A + B + C) ÷ 3, et ainsi de suite : chaque type coché pèse autant.
+  Les classes déjà réglées gardent l'ancien calcul tant que vous ne décochez pas puis recochez un type (confirmation demandée si des notes existent).
+
+NOUVEAUTÉS DE LA VERSION 16
+- Menu « Classes » : on choisit d'abord le NIVEAU (Primaire, Collège, Lycée), puis la CLASSE dans une liste :
+  Primaire : CP1, CP2, CE1, CE2, CM1, CM2 / Collège : 7e, 8e, 9e, 10e année / Lycée : 11e, 12e année, Terminale.
+  Une section facultative (A, B, SM…) donne « CE1 A ».
+- « Évaluations et barèmes » se règle tout seul d'après le niveau : primaire = notes sur 10, admis à 5 ; collège et lycée = notes sur 20, admis à 10 ;
+  primaire = 3 trimestres, collège et lycée = 2 semestres. L'onglet « Réglages automatiques » le montre ; les autres onglets (avancé) restent disponibles.
+- Fini le message « mettre le barème de cette matière » (même pour les anciennes classes).
+- Le « Type d'école » a été retiré du formulaire Établissement (doublon) : le niveau se choisit dans chaque classe.
+- Une note au-dessus du maximum (10 au primaire, 20 au collège et au lycée) est refusée.
+- Une matière ne peut pas être saisie deux fois (notes) ni créée deux fois (matières, classes).
+- Logo : toucher le logo ouvre la galerie du téléphone ; l'image est réduite automatiquement et imprimée sur les bulletins (même sans Internet).
+- IMPORTANT : après la mise en ligne, ouvrez l'application deux fois pour que la nouvelle version remplace l'ancienne.
+  Vos données (classes, élèves, notes) ne sont pas touchées.
+
+
+1) Mettre les fichiers sur GitHub
+   - Dans votre dépôt, supprimez les anciens fichiers, puis envoyez TOUT le contenu de ce dossier
+     (index.html, pwa.js, sw.js, manifest.webmanifest, core/, modules/, views/, css/, icons/, vendor/, .nojekyll)
+     À LA RACINE du dépôt (index.html doit être visible directement dans la liste des fichiers).
+2) Dépôt > Settings > Pages > Source : "Deploy from a branch" > Branch : main / (root) > Save.
+3) Attendez 1 à 2 minutes. Le lien sera : https://VOTRE-NOM.github.io/NOM-DU-DEPOT/
+4) Sur le téléphone, ouvrez ce lien dans CHROME (Android) ou SAFARI (iPhone), pas dans WhatsApp/Facebook.
+   - Android : bouton « Installer l'application » en haut, ou menu ⋮ > « Installer l'application ».
+   - iPhone : Partager > « Sur l'écran d'accueil ».
+5) Si une ancienne version est restée : Chrome > Paramètres du site > Effacer les données du site, puis rouvrir le lien.
+
+Important : l'installation exige HTTPS (GitHub Pages l'est déjà). Un fichier ouvert depuis le téléphone (file://) ne peut pas s'installer.

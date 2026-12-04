@@ -1,0 +1,5 @@
+/* css/m13-tableau-bord.css — Tableau de bord. */
+.barre { background: #e3e8e5; border-radius: 999px; height: 14px; overflow: hidden; margin: 6px 0; }
+.barre > span { display: block; height: 100%; background: var(--vert); }
+.graphique { background: #fff; border: 1px solid var(--bord); border-radius: 12px; padding: 12px; margin-top: 16px; }
+.graphique svg { width: 100%; height: auto; display: block; }

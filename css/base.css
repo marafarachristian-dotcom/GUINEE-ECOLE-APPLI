@@ -1,0 +1,110 @@
+/* css/base.css — Styles communs. Aucune ressource externe (ni police, ni icône en ligne). */
+:root {
+  --vert: #0f5c3f;
+  --vert-clair: #e4f2ec;
+  --rouge: #b3261e;
+  --orange: #8a5a00;
+  --gris: #5b6560;
+  --fond: #f6f7f6;
+  --bord: #d5dbd8;
+  --largeur-menu: 260px;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fond); color: #1c2420; line-height: 1.5;
+}
+#entete {
+  position: fixed; inset: 0 0 auto 0; height: 52px; display: flex; align-items: center; gap: 12px;
+  padding: 0 12px; background: var(--vert); color: #fff; z-index: 20;
+}
+.titre-app { letter-spacing: .04em; }
+.bouton-menu { background: none; border: 0; color: #fff; font-size: 1.6rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+#menu {
+  position: fixed; top: 52px; bottom: 0; left: 0; width: var(--largeur-menu); overflow-y: auto;
+  background: #fff; border-right: 1px solid var(--bord); transform: translateX(-100%); transition: transform .2s; z-index: 15;
+}
+body.menu-ouvert #menu { transform: none; }
+#menu a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--bord); min-height: 48px; }
+#menu a.actif { background: var(--vert-clair); color: var(--vert); font-weight: 600; }
+#menu a:hover, #menu a:focus-visible { background: var(--vert-clair); }
+/* Logo de la page « Grâce AI Health » en filigrane, derrière tout l'écran (discret, ne gêne pas la lecture ni l'impression). */
+body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .12;
+  background: url('../img/fond-logo.webp') center 55% / min(80vw, 420px) no-repeat; }
+#contenu { position: relative; z-index: 1; }
+@media print { body::before { display: none; } }
+#contenu { padding: 68px 16px 32px; max-width: 1100px; margin: 0 auto; outline: none; }
+h1 { font-size: 1.5rem; margin: .2em 0 .6em; color: var(--vert); }
+h2 { font-size: 1.15rem; margin: 1.4em 0 .5em; }
+.vide { color: var(--gris); }
+.avertissement { background: #fff4d6; border-left: 4px solid var(--orange); padding: 10px 12px; border-radius: 4px; }
+.bouton {
+  font: inherit; min-height: 44px; padding: 8px 16px; border: 1px solid var(--bord); background: #fff;
+  border-radius: 8px; cursor: pointer;
+}
+.bouton-principal { background: var(--vert); border-color: var(--vert); color: #fff; }
+.bouton-danger { background: var(--rouge); border-color: var(--rouge); color: #fff; }
+.bouton:focus-visible, #menu a:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.tableau { width: 100%; border-collapse: collapse; background: #fff; font-size: .95rem; }
+.tableau th, .tableau td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bord); }
+.tableau td.num { text-align: right; font-variant-numeric: tabular-nums; }
+dialog.boite { border: 0; border-radius: 12px; padding: 20px; max-width: min(92vw, 460px); box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+dialog.boite::backdrop { background: rgba(0,0,0,.45); }
+.boite-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+.boite-choix ul { margin: 8px 0 8px 18px; padding: 0; }
+.boite-choix-actions { flex-direction: column; align-items: stretch; }
+.boite-choix-actions .bouton { width: 100%; }
+#messages { position: fixed; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 8px; z-index: 40; max-width: 560px; margin: 0 auto; }
+.message { padding: 12px 14px; border-radius: 8px; background: #fff; border-left: 5px solid var(--vert); box-shadow: 0 2px 10px rgba(0,0,0,.2); cursor: pointer; }
+.message-erreur { border-left-color: var(--rouge); }
+.message ul { margin: 6px 0 0; padding-left: 20px; }
+@media (min-width: 900px) {
+  .bouton-menu { display: none; }
+  #menu { transform: none; }
+  #contenu { margin-left: var(--largeur-menu); padding-top: 68px; max-width: none; }
+}
+@media print { #entete, #menu, #messages { display: none; } #contenu { margin: 0; padding: 0; } }
+
+/* ---- Composants de formulaire et cartes (communs à tous les modules) ---- */
+.carte { background: #fff; border: 1px solid var(--bord); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.carte.courant { border-color: var(--vert); background: var(--vert-clair); }
+.formulaire { display: grid; gap: 10px; max-width: 520px; }
+.champ { display: grid; gap: 4px; }
+.champ[hidden], p.vide[hidden] { display: none; }
+.champ label { font-weight: 600; }
+.champ input, .champ select { font: inherit; padding: 8px 10px; border: 1px solid var(--bord); border-radius: 8px; background: #fff; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.logo-apercu { max-width: 96px; max-height: 96px; border: 1px solid var(--bord); border-radius: 8px; background: #fff; }
+.etiquette { display: inline-block; font-size: .8rem; padding: 1px 8px; border-radius: 999px; background: var(--vert-clair); color: var(--vert); }
+
+/* ---- Module 7 : saisie des notes (pensée d'abord pour le téléphone) ---- */
+.message { white-space: pre-line; }
+#progression progress { width: 100%; height: 14px; margin-top: 6px; }
+.cases { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.case { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; }
+.saisie-ligne { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--bord); }
+.saisie-ligne:last-child { border-bottom: 0; }
+.saisie-libelle { font-weight: 600; }
+.saisie-controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.champ-note { font: inherit; font-size: 1.25rem; width: 7.5em; min-height: 48px; padding: 6px 10px; border: 2px solid var(--bord); border-radius: 8px; text-align: right; font-variant-numeric: tabular-nums; }
+.saisie-controles select { font: inherit; min-height: 48px; padding: 6px 8px; border: 1px solid var(--bord); border-radius: 8px; background: #fff; }
+.saisie-max { color: var(--gris); }
+.saisie-ligne.manquante .champ-note { border-color: var(--orange); background: #fff9e8; }
+.saisie-ligne.validee .champ-note { background: var(--vert-clair); border-color: var(--vert); }
+.saisie-actions .bouton { flex: 1 1 160px; }
+
+/* ---- Barre « Votre parcours » ---- */
+#parcours { margin: 60px 12px 0; padding: 8px 10px; background: #fff; border: 1px solid var(--bord); border-radius: 10px; }
+body.avec-parcours #contenu { padding-top: 12px; }
+.parcours-ligne { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.parcours-ligne .bouton { min-height: 36px; padding: 4px 12px; }
+.etape { padding: 6px 10px; border-radius: 16px; border: 1px solid var(--bord); color: inherit; text-decoration: none; font-size: .9rem; background: #fff; }
+.etape.faite { background: var(--vert-clair); color: var(--vert); border-color: var(--vert); }
+.etape.suivante { border: 2px solid var(--orange); font-weight: 600; }
+.etape.ici { outline: 2px solid var(--vert); }
+.parcours-suite { margin-top: 6px; font-size: .95rem; }
+@media (min-width: 900px) { #parcours { margin-left: calc(var(--largeur-menu) + 12px); } }
+@media print { #parcours { display: none; } }
+
+.champ-note.invalide { border-color: #b3261e; background: #fdecea; }

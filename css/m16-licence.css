@@ -1,0 +1,8 @@
+/* Module 16 : licence */
+body.verrouille #menu, body.verrouille #bouton-menu { display: none; }
+.identifiant-appareil { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.8rem; font-weight: 700; letter-spacing: .08em; margin: 6px 0 12px; user-select: all; }
+#champ-code { width: 100%; box-sizing: border-box; font: inherit; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; padding: 10px; border: 2px solid var(--bord, #d5dbd8); border-radius: 8px; margin: 10px 0; }
+.aide { color: var(--gris, #5b6560); font-size: .9rem; }
+.bandeau-licence { padding: 10px 16px; font-size: .95rem; border-bottom: 1px solid var(--bord, #d5dbd8); }
+.bandeau-licence.bientot { background: #fff4d6; color: var(--orange, #8a5a00); }
+.bandeau-licence.expiree { background: #fde8e6; color: var(--rouge, #b3261e); font-weight: 600; }

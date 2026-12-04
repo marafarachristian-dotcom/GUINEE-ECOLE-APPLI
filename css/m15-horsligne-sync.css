@@ -1,0 +1,5 @@
+/* css/m15-horsligne-sync.css — Badge « Hors ligne » et bouton de mise à jour dans l'en-tête. */
+.badge-reseau { margin-left: auto; background: #fff4d6; color: var(--orange); font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.bouton-maj { background: #fff; color: var(--vert); border: 0; border-radius: 8px; font: inherit; font-size: .78rem; font-weight: 600; padding: 6px 10px; min-height: 36px; cursor: pointer; }
+.bouton-installer { margin-left: auto; background: #fff; color: var(--vert); border: 0; border-radius: 8px; font: inherit; font-size: .8rem; font-weight: 700; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.bouton-installer[hidden] { display: none; }
